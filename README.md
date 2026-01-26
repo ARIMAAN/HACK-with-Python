@@ -25,25 +25,23 @@ The projects are organized into individual project folders, following the projec
 
 This section outlines the planned daily contributions, mapping specific cybersecurity and automation projects to a sequential daily schedule. Each project will reside in its own `PROJECT` folder with a dedicated `README.md` and Python scripts.
 
-*   **Day 01: NetworkScanner**
+*   **01: NetworkScanner**
     *   **Description**: A script to scan networks for active hosts and open ports, foundational for reconnaissance.
-*   **Day 02: mac_changer**
+*   **02: mac_changer**
     *   **Description**: A utility to programmatically change the MAC address of a network interface for privacy or testing purposes.
-*   **Day 03: arp_spoof**
+*   **03: arp_spoof**
     *   **Description**: An implementation of ARP spoofing to intercept network traffic between two hosts on a local network.
-*   **Day 04: packet_sniffer**
+*   **04: packet_sniffer**
     *   **Description**: A tool to capture and analyze network packets, useful for understanding network communication and debugging.
-*   **Day 05: DNS**
+*   **05: DNS**
     *   **Description**: Scripts related to DNS manipulation, such as DNS spoofing or enumeration.
-*   **Day 06: Crawler**
+*   **06: Crawler**
     *   **Description**: A web crawler designed to navigate and extract information from websites, useful for data gathering or vulnerability research.
-*   **Day 07: keylogger**
+*   **07: keylogger**
     *   **Description**: A basic keylogger implementation to record keystrokes, intended for educational purposes on system monitoring.
-*   **Day 08: reverse_backdoor_packless**
+*   **08: reverse_backdoor_packless**
     *   **Description**: A simple reverse backdoor that establishes a connection from a target machine back to the attacker, built with minimal external dependencies.
-*   **Day 09: reverse_backdoor**
-    *   **Description**: A more robust reverse backdoor implementation, potentially including features like persistence or file transfer, possibly using additional libraries.
-*   **Day 10: malware**
+*   **09: malware**
     *   **Description**: A general category for exploring various types of malware concepts, such as ransomware simulations or simple virus prototypes (for educational and ethical research only).
 
 ---
