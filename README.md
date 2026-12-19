@@ -1,92 +1,89 @@
 # HACK with Python
 
-Welcome to HACK with Python! This repository chronicles my daily journey into cybersecurity and automation, featuring practical Python scripts for ethical hacking tools, network utilities, and security concepts. Each day, a new project is added to explore different tools, techniques, and programming challenges in the realm of Python for security.
+A personal journey into cybersecurity and automation with Python. Each folder is a small, self-contained project exploring an offensive-security tool or network utility — written to understand how the technique works, not to be used against systems you do not own.
 
-The goal of this repository is to:
-*   Learn and implement various ethical hacking tools and scripts in Python.
-*   Improve Python programming skills through practical application.
-*   Document my daily progress and understanding of security concepts.
-*   Create a valuable resource for others interested in Python and cybersecurity.
-
-
+> ### ⚠️ Legal & ethical use
+> These scripts are for **education and authorised testing only**. Run them only on machines and networks you own or have explicit written permission to test (e.g. a local lab VM or a purposely vulnerable target). Never use them against third parties. The author accepts no liability for misuse.
 
 ---
 
-## Repository Structure
+## Projects
 
-The projects are organized into individual project folders, following the project titles listed in the "Daily Roadmap" (e.g., `NetworkScanner`, `mac_changer`). Each folder represents a specific day's contribution and contains:
+| # | Folder | What it explores |
+| --- | --- | --- |
+| 01 | [01-NetworkScanner](01-NetworkScanner/) | Scan a network for live hosts and open ports (ARP + TCP scanning with Scapy) |
+| 02 | [02-mac_changer](02-mac_changer/) | Change a network interface's MAC address for privacy/testing |
+| 03 | [03-arp_spoof](03-arp_spoof/) | ARP spoofing to intercept traffic between two hosts on a LAN |
+| 04 | [04-packet_sniffer](04-packet_sniffer/) | Sniff and inspect packets (with Scapy) |
+| 05 | [05-DNS](05-DNS/) | DNS spoofing in a controlled lab network |
+| 06 | [06-Crawler](06-Crawler/) | Web crawling, form extraction and a small vulnerability scanner |
+| 07 | [07-keylogger](07-keylogger/) | Keystroke logging concepts (educational; use only on your own machine) |
+| 08 | [08-reverse_backdoor_packless](08-reverse_backdoor_packless/) | Reverse shell/backdoor concepts and a listener |
+| 09 | [09-malware](09-malware/) | Malware concepts such as file download-and-execute and persistence demos |
 
-*   **Python Scripts**: The core code for that day's project.
-*   **`README.md`**: A detailed explanation of the project, its purpose, how to run it, and any specific requirements.
-
----
-
-## Daily Roadmap
-
-This section outlines the planned daily contributions, mapping specific cybersecurity and automation projects to a sequential daily schedule. Each project will reside in its own `PROJECT` folder with a dedicated `README.md` and Python scripts.
-
-*   **01: NetworkScanner**
-    *   **Description**: A script to scan networks for active hosts and open ports, foundational for reconnaissance.
-*   **02: mac_changer**
-    *   **Description**: A utility to programmatically change the MAC address of a network interface for privacy or testing purposes.
-*   **03: arp_spoof**
-    *   **Description**: An implementation of ARP spoofing to intercept network traffic between two hosts on a local network.
-*   **04: packet_sniffer**
-    *   **Description**: A tool to capture and analyze network packets, useful for understanding network communication and debugging.
-*   **05: DNS**
-    *   **Description**: Scripts related to DNS manipulation, such as DNS spoofing or enumeration.
-*   **06: Crawler**
-    *   **Description**: A web crawler designed to navigate and extract information from websites, useful for data gathering or vulnerability research.
-*   **07: keylogger**
-    *   **Description**: A basic keylogger implementation to record keystrokes, intended for educational purposes on system monitoring.
-*   **08: reverse_backdoor_packless**
-    *   **Description**: A simple reverse backdoor that establishes a connection from a target machine back to the attacker, built with minimal external dependencies.
-*   **09: malware**
-    *   **Description**: A general category for exploring various types of malware concepts, such as ransomware simulations or simple virus prototypes (for educational and ethical research only).
+Every folder has its own `README.md` with specifics and run instructions.
 
 ---
 
-## How to Get Started
+## Repository structure
 
-To explore the projects in this repository:
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/YourGitHubUsername/HACK-with-Python.git
-    cd HACK-with-Python
-    ```
-2.  **Navigate to a specific project:**
-    Each project is self-contained within its respective `PROJECT` folder. For example, to view the "NetworkScanner" project:
-    ```bash
-    cd NetworkScanner
-    ```
-3.  **Read the project-specific `README.md`:**
-    Inside each `PROJECT` folder, you'll find a `README.md` file that provides detailed instructions on what the script does, how to install dependencies (if any), and how to run the code.
-
----
-
-## Example Daily Project Structure
-
-```
+```text
 HACK-with-Python/
-├── README.md             (This file - overall project introduction)
-├── NetworkScanner/
-│   ├── README.md         (Details for the NetworkScanner project)
-│   ├── network_scanner.py
-├── mac_changer/
-│   ├── README.md         (Details for the MAC Changer project)
-│   ├── mac_changer.py
-└── ...                   (Additional daily projects as per the roadmap)
+├── 01-NetworkScanner/
+├── 02-mac_changer/
+├── 03-arp_spoof/
+├── 04-packet_sniffer/
+├── 05-DNS/
+├── 06-Crawler/
+├── 07-keylogger/
+├── 08-reverse_backdoor_packless/
+├── 09-malware/
+├── LICENSE
+└── README.md
 ```
 
 ---
 
-## Contribution and Feedback
+## Getting started
 
-While this is primarily a personal learning repository, I welcome any constructive feedback, suggestions, or ideas. If you find any issues or have improvements, feel free to open an issue or pull request.
+**Requirements:** Python 3, pip. Most network scripts need Scapy; a few need extra packages noted in each folder's README.
+
+> **Recommended:** run inside a dedicated **virtual machine** (e.g. Kali/Ubuntu VM) with no access to personal or production networks. Some scripts need root/sudo and raw-socket support.
+
+```bash
+git clone https://github.com/ARIMAAN/HACK-with-Python.git
+cd HACK-with-Python
+
+# Choose a project
+cd 01-NetworkScanner
+cat README.md
+
+# Install dependencies (example)
+pip install scapy
+
+# Run as described in that folder's README
+python networkscanner.py --help
+```
+
+On Windows, packet-sniffing/spoofing scripts may require Npcap and administrator privileges; Linux/macOS usually need `sudo`. Always read the folder README before running a script.
+
+---
+
+## Notes on a few projects
+
+- **01-NetworkScanner** includes both ARP ping and port-scanning variants; it accepts a target IP/range and reports live hosts/open ports.
+- **06-Crawler** bundles wordlists (`passwords.txt`, `files-and-dirs-wordlist.txt`) for directory and login testing against your own lab targets.
+- **08 / 09** include compiled Windows binaries (`.exe`) alongside the Python source. Treat them as untrusted samples: scan/analyse in an isolated VM and rebuild from source where possible.
+- Scripts are intentionally small and educational; expect rough edges and hard-coded defaults.
+
+---
+
+## Contributing
+
+This is primarily a personal learning repository. Feedback, issues and safer/cleaner implementations are welcome — open an issue or pull request.
 
 ---
 
 ## License
 
-This project is open-source and available under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE).
